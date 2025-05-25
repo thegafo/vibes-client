@@ -1,2 +1,36 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+
+:root {
+  --ion-background-color: #0e0e0e;
+  --ion-text-color: #f8f8f8;
+  --ion-color-step-50: #1a1a1a; /* Adjust steps as needed for component backgrounds */
+  /* ... other steps if necessary for Ionic components */
+
+  --ion-item-background: #0e0e0e; /* Ensure item backgrounds in lists etc. are dark */
+  --ion-card-background: #1a1a1a; /* Example for cards */
+
+  /* Brand accent color */
+  --ion-color-primary: #ffffff; /* Accent color for primary actions */
+  --ion-color-primary-contrast: #0e0e0e; /* Text on primary buttons */
+  --ion-color-secondary: #aaaaaa; /* Example secondary if needed */
+  --ion-color-secondary-contrast: #000000;
+}
+
+/* Ensure links use the accent color */
+a {
+  color: var(--ion-color-primary);
+}
+
+/* Typography */
+html {
+  font-size: 15px; /* Mobile base font size */
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* System stack */
+}
+
+@media (min-width: 1025px) { /* Desktop breakpoint from requirements */
+  html {
+    font-size: 16px;
+  }
+}

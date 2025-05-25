@@ -1,0 +1,18 @@
+/* src/components/StatusPill.css */
+.status-pill {
+  padding: 8px 12px; /* Adjusted padding for better look with text */
+  border-radius: 9999px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white; /* Default text color */
+}
+.status-pending {
+  background-color: #757575; /* Gray 600 */
+}
+.status-done {
+  background-color: #4CAF50; /* Green 500 */
+}
+.status-failed {
+  background-color: #F44336; /* Red 500 */
+}

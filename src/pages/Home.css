@@ -1,0 +1,120 @@
+/* src/pages/Home.css */
+.main-page-content {
+  /* For centering children like form-container, progress-screen, etc. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-container {
+  width: 90%; /* Mobile width */
+  max-width: 720px; /* Desktop max-width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1025px) { /* Desktop breakpoint */
+  .form-container {
+    width: 70%;
+  }
+}
+
+.prompt-textarea {
+  margin-bottom: 8px;
+  /* Max 12 rows height, might need specific height or line-clamp */
+  /* IonTextarea autoGrow should handle this, but max height can be set if needed */
+  /* Using CSS custom property for max-height to control rows dynamically if needed */
+  /* For now, autoGrow plus explicit max-height based on 12 rows */
+  max-height: calc(1.5em * 12 + 2 * 10px); /* Approximate: line-height * rows + padding */
+  overflow-y: auto; /* Ensure scroll within textarea if content exceeds max-height */
+  border: 1px solid var(--ion-color-step-150, #2a2a2a); /* Subtle border in dark mode */
+  border-radius: 8px; /* Slightly more rounded */
+  --padding-start: 10px; /* Ionic specific padding */
+  --padding-end: 10px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-size: 1em; /* Ensure consistent font size */
+}
+
+.char-counter {
+  display: block; /* Make it block to align right easily */
+  text-align: right;
+  font-size: 0.8em;
+  opacity: 0.6;
+  margin-bottom: 16px;
+  padding-right: 4px; /* Small padding if needed */
+}
+
+.submit-button {
+  font-weight: bold;
+  text-transform: uppercase;
+  --background: var(--ion-color-primary, #ffffff);
+  --color: var(--ion-color-primary-contrast, #0e0e0e);
+  --background-activated: #e0e0e0; /* Slightly darker on click */
+  --background-focused: #f0f0f0; /* Lighter for focus */
+  --background-hover: #f8f8f8; /* Lighter for hover */
+  --border-radius: 8px; /* Consistent border radius */
+  height: 48px; /* Taller button */
+}
+
+/* For custom Spinner component inside button */
+.submit-button .spinner-container {
+  margin-right: 8px; /* Space between spinner and text */
+  width: 20px; /* Adjust size of spinner in button */
+  height: 20px;
+}
+.submit-button .spinner-svg { /* If spinner is SVG */
+  width: 20px;
+  height: 20px;
+}
+
+
+.progress-screen, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  height: 100%; /* Take full content height */
+}
+
+.progress-screen .spinner-container, .error-state .spinner-container {
+    /* Styles for spinner if it's larger on progress/error screen */
+    width: 48px;
+    height: 48px;
+}
+.progress-screen .spinner-svg, .error-state .spinner-svg {
+    width: 48px;
+    height: 48px;
+}
+
+
+.progress-screen p, .error-state p {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  font-size: 1.1em;
+}
+
+.cancel-link {
+  font-size: 0.9em;
+  --color: var(--ion-color-medium); /* Use Ionic's medium color for less emphasis */
+  text-transform: none; /* Keep it normal case */
+}
+
+.generated-iframe {
+  width: 100%;
+  height: 100%; /* IonContent will manage actual viewport height minus header */
+  border: none;
+}
+
+/* Ensure IonContent padding doesn't make iframe too small */
+.main-page-content.ion-padding {
+  /* If iframe is direct child of ion-padding, padding might shrink it. */
+  /* However, iframe is usually inside a div or directly in IonContent */
+}
+
+.error-state ion-button {
+  margin-top: 10px;
+}

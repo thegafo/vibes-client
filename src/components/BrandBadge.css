@@ -1,0 +1,16 @@
+/* src/components/BrandBadge.css */
+.brand-badge {
+  background-color: transparent;
+  border: 1px solid var(--ion-color-primary, #ffffff);
+  color: var(--ion-color-primary, #ffffff);
+  padding: 8px 16px;
+  border-radius: 9999px; /* rounded-full */
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1em; /* Adjust as needed */
+  display: inline-block;
+}
+.brand-badge:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* Slight hover effect */
+}

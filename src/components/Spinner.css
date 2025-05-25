@@ -1,0 +1,18 @@
+/* src/components/Spinner.css */
+.spinner-container {
+  display: inline-block; /* Or flex, depending on usage */
+  width: 24px;
+  height: 24px;
+}
+.spinner-svg {
+  animation: spinnerPulse 1.5s ease-in-out infinite;
+  color: var(--ion-color-primary, #ffffff); /* Use accent color */
+}
+@keyframes spinnerPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

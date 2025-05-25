@@ -1,0 +1,59 @@
+/* src/pages/GalleryPage.css */
+
+/* Custom width for the GallerySidebar (IonMenu) when in split-pane mode */
+/* This targets the IonMenu specifically when it's part of a split pane and visible */
+ion-split-pane[when="md"].split-pane-visible > ion-menu.menu-type-overlay::part(container),
+ion-split-pane[when="md"].split-pane-visible > ion-menu.menu-type-reveal::part(container),
+ion-split-pane[when="md"].split-pane-visible > ion-menu.menu-type-push::part(container) {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+}
+
+/* If IonMenu has a specific class or ID, you can target it more directly */
+/* e.g., ion-menu.gallery-sidebar-menu::part(container) { width: 280px; } */
+
+/* General styling for the main content area of the gallery */
+#gallery-main-content {
+  /* This is the ID for the IonRouterOutlet in GalleryPage.tsx */
+  /* Flexbox is used in the inline styles of GalleryPage.tsx for the iframe container, which is good. */
+}
+
+/* Placeholder text style */
+.gallery-placeholder-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--ion-color-step-600, #999999); /* Using Ionic CSS variable for text color */
+  font-size: 1.2em;
+}
+
+/* Iframe styling - mostly handled inline in GalleryPage.tsx, but can add fallbacks or overrides here */
+.gallery-iframe {
+  width: 100%;
+  height: 100%; /* This height will be of its container. Container height is managed by flex in GalleryPage.tsx */
+  border: none;
+}
+
+/* Progress bar styling - ensure it's visible and not too thick */
+.gallery-iframe-progress {
+  height: 4px; /* As specified in GalleryPage.tsx inline style */
+  position: absolute; /* To overlay on top of the iframe container if needed, but current inline style is fine */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10; /* Ensure it's above iframe content if iframe loads something that might cover it */
+}
+
+/* Additional style for the content div inside IonRouterOutlet if needed */
+.gallery-content-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Important for iframe not to cause double scrollbars */
+}
+
+/* Selected item highlight in sidebar will be in GallerySidebar.css */
+/* .gallery-sidebar-item.selected { ... } */

@@ -1,4 +1,4 @@
-const BASE_URL = "https://w1hzx27wql.execute-api.us-east-1.amazonaws.com";
+const BASE_URL = import.meta.env.VITE_API_HOST || "https://w1hzx27wql.execute-api.us-east-1.amazonaws.com";
 
 interface ApiErrorResponse {
   error: string;

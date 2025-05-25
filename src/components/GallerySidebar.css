@@ -1,0 +1,98 @@
+/* src/components/GallerySidebar.css */
+
+/* General Sidebar Styling */
+ion-menu.gallery-sidebar-menu { /* Assuming you add class="gallery-sidebar-menu" to IonMenu if needed */
+  --width: 280px; /* Default width for larger screens if not using split-pane specific styling */
+  --min-width: 280px;
+  --max-width: 280px;
+}
+
+/* Style for selected item in the sidebar */
+.sidebar-item.selected {
+  --background: var(--ion-color-primary, #ffffff); /* Accent color for selection */
+  --color: var(--ion-color-primary-contrast, #0e0e0e); /* Text color for selected item */
+}
+
+.sidebar-item.selected .prompt-truncate,
+.sidebar-item.selected .time,
+.sidebar-item.selected .status-pill { /* Assuming StatusPill uses classes */
+  color: var(--ion-color-primary-contrast, #0e0e0e); /* Ensure text inside selected item is also contrast color */
+}
+
+/* Prompt truncation */
+.prompt-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal; /* Ensure it wraps */
+  font-size: 0.9em;
+  line-height: 1.4; /* Adjust for 2 lines */
+  margin-bottom: 4px; /* Space below prompt */
+  color: var(--ion-text-color); /* Default text color */
+}
+
+/* Styling for each item in the list */
+.sidebar-item-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 8px; /* Space above footer */
+}
+
+.time {
+  font-size: 0.8em;
+  color: var(--ion-color-step-600, #999999); /* Muted color for time */
+}
+
+/* StatusPill specific adjustments if needed, but it should be self-contained */
+.status-pill {
+  /* Ensure it aligns well in the footer */
+  /* Example: margin-left: auto; if it needs to be pushed to the right and other content to left */
+}
+
+/* Refresh button in toolbar */
+ion-header ion-toolbar ion-button[fill="clear"] {
+  /* Ensure icon is visible */
+  --color: var(--ion-color-primary); 
+}
+
+/* Loading and empty state text in content */
+ion-content > p[style*="text-align: center"],
+ion-content > div[style*="text-align: center"] {
+  color: var(--ion-color-step-600, #999999);
+  padding: 20px;
+}
+
+/* IonItemDivider styling */
+ion-item-divider {
+  --background: var(--ion-color-step-100, #1e1e1e); /* Slightly different background for divider */
+  --color: var(--ion-color-step-850, #e0e0e0); /* Text color for divider */
+  font-size: 0.9em;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Ensure IonItemSliding doesn't add unwanted background */
+ion-item-sliding {
+    --background: transparent; /* Or inherit from IonItem */
+}
+ion-item-sliding ion-item {
+    --inner-padding-end: 0; /* Remove default padding if IonItemSliding adds extra space */
+}
+
+/* Target the IonMenu specifically when it's part of a split pane and visible */
+/* This is usually handled by GalleryPage.css, but good to be aware */
+/* ion-split-pane[when="md"].split-pane-visible > ion-menu.gallery-sidebar-menu::part(container) {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+} */
