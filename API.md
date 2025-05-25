@@ -107,3 +107,8 @@ Errors are returned as JSON:
 With appropriate HTTP status codes (400, 401, 404, 413, 500, etc).
 
 ---
+
+# Notes:
+
+- `apiClient.ts` defineds the functionality above.
+- `auth.ts` contains utilities for user authentication.
